@@ -1982,6 +1982,13 @@ if(btnLogout) btnLogout.onclick = () => auth.signOut();
             showRemoveObjectPaywall();
             return;
           }
+          if (code === 'removal-not-clean') {
+            // The server judged every attempt poor, returned nothing and refunded the credit.
+            const msg = "Couldn't remove that cleanly, so your photo wasn't changed and no credit was used. Paint a wider area (include legs, hands and shadow) and try again.";
+            setStatus(msg);
+            toast(msg);
+            return;
+          }
           const friendly = code === 'sign-in-required' ? "Please sign in again to use Remove Person."
             : code === 'too-many-requests' ? "You're going a bit fast — wait a minute and try again."
             : "AI removal failed. Please try again.";
